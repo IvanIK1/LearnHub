@@ -1,0 +1,35 @@
+
+
+services:
+  # Сервис 1: приложение
+  app:
+    build: .                          # собрать из Dockerfile в текущей папке
+    ports:
+      - "8000:8000"                   # порт хоста:порт контейнера
+    depends_on:
+      - db     
+      - redis                       
+    env_file:
+      - .env                          # переменные окружения
+    volumes:
+      - .:/app                        # монтируем код 
+
+  # Сервис 2: база данных
+  db:
+    image: postgres:16                
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: learhub
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # сохраняем данные
+  redis:          
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata:   
+
